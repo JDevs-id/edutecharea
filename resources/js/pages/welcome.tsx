@@ -1,6 +1,5 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { useAppearance } from '@/hooks/use-appearance';
 import {
     BlurText,
     CountUp,
@@ -8,113 +7,106 @@ import {
     ShinyButton,
     SpotlightCard,
 } from '@/components/ea/motion';
+import { ThemeToggle } from '@/components/ea/theme-toggle';
+import { DynamicIcon } from '@/components/ea/dynamic-icon';
 import LiquidEther from '@/components/ea/LiquidEther';
+import { storageUrl } from '@/lib/storage';
 import {
-    Puzzle,
     ShieldCheck,
-    TrendingUp,
-    Users,
-    Target,
-    Settings2,
-    FileBarChart,
     Handshake,
     Globe,
     MessageCircle,
     Mail,
-    GraduationCap,
-    LayoutDashboard,
-    BookOpen,
-    FileText,
-    Share2,
-    Smartphone,
-    BrainCircuit,
-    Building2,
-    Workflow,
-    ClipboardCheck,
-    BarChart3,
-    Compass,
     ArrowRight,
     ArrowUpRight,
     Menu,
     X,
-    Sun,
-    Moon,
+    Star,
+    Quote,
+    CalendarDays,
 } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
-/*  Data                                                               */
+/*  Prop types — content managed via /admin                           */
 /* ------------------------------------------------------------------ */
 
-const whyUs = [
-    {
-        icon: Puzzle,
-        title: 'Sistem Terintegrasi',
-        desc: 'Kami mengembangkan solusi yang menghubungkan proses akademik, administrasi, dan manajemen dalam satu ekosistem digital yang efisien.',
-    },
-    {
-        icon: ShieldCheck,
-        title: 'Aman & Andal',
-        desc: 'Keamanan data menjadi prioritas utama. Sistem dirancang dengan pendekatan yang mengutamakan stabilitas, keandalan, dan perlindungan informasi institusi.',
-    },
-    {
-        icon: TrendingUp,
-        title: 'Efisien & Produktif',
-        desc: 'Digitalisasi proses kerja membantu mengurangi pekerjaan manual, meningkatkan produktivitas, mempercepat layanan, serta menghasilkan data yang lebih akurat.',
-    },
-    {
-        icon: Users,
-        title: 'Pendampingan Berkelanjutan',
-        desc: 'Kami tidak berhenti setelah implementasi. EdutechArea mendampingi institusi melalui pengembangan, pemeliharaan, evaluasi, dan peningkatan sistem.',
-    },
-];
+interface SiteSettings {
+    site_name: string;
+    tagline: string | null;
+    contact_email: string | null;
+    whatsapp_number: string | null;
+    whatsapp_display: string | null;
+    website_domain: string | null;
+    philosophy_quote: string | null;
+    philosophy_description: string | null;
+}
 
-const focusAreas = [
-    {
-        icon: Target,
-        title: 'Berorientasi pada Tujuan',
-        desc: 'Setiap solusi dirancang berdasarkan kebutuhan, visi, dan arah pengembangan institusi.',
-    },
-    {
-        icon: Settings2,
-        title: 'Fleksibel & Skalabel',
-        desc: 'Sistem dikembangkan agar mudah disesuaikan dengan perubahan kebutuhan serta mampu mendukung pertumbuhan organisasi di masa depan.',
-    },
-    {
-        icon: FileBarChart,
-        title: 'Transparan & Terukur',
-        desc: 'Seluruh proses pengembangan dilakukan secara terbuka dengan target, indikator keberhasilan, dan hasil yang dapat diukur.',
-    },
-];
+interface ContentItem {
+    id: number;
+    icon: string;
+    title: string;
+    description: string | null;
+}
 
-const services = [
-    { icon: GraduationCap, title: 'Sistem Informasi Akademik' },
-    { icon: BookOpen, title: 'Learning Management System (LMS)' },
-    { icon: Users, title: 'Portal Mahasiswa dan Dosen' },
-    { icon: FileText, title: 'Sistem Administrasi Digital' },
-    { icon: LayoutDashboard, title: 'Dashboard Monitoring dan Pelaporan' },
-    { icon: Share2, title: 'Integrasi Google Workspace for Education' },
-    {
-        icon: ClipboardCheck,
-        title: 'Digital Assessment & Computer Based Test (CBT)',
-    },
-    { icon: BarChart3, title: 'Sistem Pendukung Keputusan' },
-    { icon: Building2, title: 'Smart Campus' },
-    { icon: BrainCircuit, title: 'Artificial Intelligence untuk Pendidikan' },
-    { icon: Globe, title: 'Pengembangan Website Institusi' },
-    { icon: Smartphone, title: 'Pengembangan Aplikasi Web dan Mobile' },
-    { icon: Workflow, title: 'Integrasi API dan Otomasi Proses Bisnis' },
-    { icon: Compass, title: 'Konsultasi Transformasi Digital' },
-];
+interface TestimonialItem {
+    id: number;
+    name: string;
+    role: string | null;
+    quote: string;
+    avatar_path: string | null;
+    rating: number | null;
+}
+
+interface PartnerItem {
+    id: number;
+    name: string;
+    logo_path: string | null;
+    website_url: string | null;
+}
+
+interface ProjectItem {
+    id: number;
+    title: string;
+    category: string | null;
+    description: string | null;
+    image_path: string | null;
+    url: string | null;
+    is_featured: boolean;
+}
+
+interface PostSummary {
+    id: number;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    cover_image_path: string | null;
+    published_at: string | null;
+}
+
+interface WelcomeProps {
+    settings: SiteSettings;
+    features: ContentItem[];
+    focusAreas: ContentItem[];
+    services: ContentItem[];
+    testimonials: TestimonialItem[];
+    partners: PartnerItem[];
+    projects: ProjectItem[];
+    latestPosts: PostSummary[];
+}
 
 const navLinks = [
     { href: '#tentang', label: 'Tentang' },
-    { href: '#keunggulan', label: 'Keunggulan' },
     { href: '#layanan', label: 'Layanan' },
+    { href: '#proyek', label: 'Proyek' },
+    { href: '#testimoni', label: 'Testimoni' },
     { href: '#filosofi', label: 'Filosofi' },
     { href: '#kontak', label: 'Kontak' },
 ];
 
-const WHATSAPP_URL = 'https://wa.me/6289997116000';
+function formatDate(value: string | null): string {
+    if (!value) return '';
+    return new Date(value).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
 
 /* ------------------------------------------------------------------ */
 /*  Small building blocks                                              */
@@ -131,21 +123,12 @@ function PixelTrail({ className = '' }: { className?: string }) {
         { s: 7, x: 34, y: 42, o: 0.25 },
     ];
     return (
-        <div
-            className={`pointer-events-none relative h-16 w-16 ${className}`}
-            aria-hidden="true"
-        >
+        <div className={`pointer-events-none relative h-16 w-16 ${className}`} aria-hidden="true">
             {squares.map((sq, i) => (
                 <span
                     key={i}
                     className="absolute rounded-[3px] bg-gradient-to-br from-sky-400 to-blue-600"
-                    style={{
-                        width: sq.s,
-                        height: sq.s,
-                        left: sq.x,
-                        top: sq.y,
-                        opacity: sq.o,
-                    }}
+                    style={{ width: sq.s, height: sq.s, left: sq.x, top: sq.y, opacity: sq.o }}
                 />
             ))}
         </div>
@@ -163,40 +146,20 @@ function SectionEyebrow({ children }: { children: ReactNode }) {
     );
 }
 
-function ThemeToggle() {
-    const { resolvedAppearance, updateAppearance } = useAppearance();
-    const isDark = resolvedAppearance === 'dark';
-
-    return (
-        <button
-            type="button"
-            onClick={() => updateAppearance(isDark ? 'light' : 'dark')}
-            aria-label={isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
-            className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white/70 text-slate-600 backdrop-blur-md transition-colors hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.09]"
-        >
-            <Sun
-                className={`absolute h-4 w-4 transition-all duration-300 ${
-                    isDark
-                        ? 'scale-0 -rotate-90 opacity-0'
-                        : 'scale-100 rotate-0 opacity-100'
-                }`}
-            />
-            <Moon
-                className={`absolute h-4 w-4 transition-all duration-300 ${
-                    isDark
-                        ? 'scale-100 rotate-0 opacity-100'
-                        : 'scale-0 rotate-90 opacity-0'
-                }`}
-            />
-        </button>
-    );
-}
-
 /* ------------------------------------------------------------------ */
 /*  Page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function Welcome() {
+export default function Welcome({
+    settings,
+    features,
+    focusAreas,
+    services,
+    testimonials,
+    partners,
+    projects,
+    latestPosts,
+}: WelcomeProps) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -206,24 +169,21 @@ export default function Welcome() {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
+    const whatsappUrl = settings.whatsapp_number ? `https://wa.me/${settings.whatsapp_number}` : '#';
+    const whatsappDisplay = settings.whatsapp_display || settings.whatsapp_number || '';
+    const contactEmail = settings.contact_email || '';
+    const websiteDomain = settings.website_domain || '';
+
     return (
         <>
             <Head title="EdutechArea — Mitra Transformasi Digital Pendidikan">
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link
-                    rel="preconnect"
-                    href="https://fonts.gstatic.com"
-                    crossOrigin="anonymous"
-                />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
                 <link
                     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap"
                     rel="stylesheet"
                 />
-                <link
-                    rel="icon"
-                    href="/images/logo-icon.png"
-                    type="image/png"
-                />
+                <link rel="icon" href="/images/logo-icon.png" type="image/png" />
                 <meta
                     name="description"
                     content="EdutechArea — mitra strategis transformasi digital pendidikan. Sistem informasi akademik, LMS, smart campus, dan AI untuk institusi yang bertumbuh."
@@ -301,8 +261,7 @@ export default function Welcome() {
                             backgroundImage:
                                 'linear-gradient(rgba(37,99,235,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.35) 1px, transparent 1px)',
                             backgroundSize: '52px 52px',
-                            maskImage:
-                                'radial-gradient(ellipse 70% 50% at 50% 0%, black, transparent)',
+                            maskImage: 'radial-gradient(ellipse 70% 50% at 50% 0%, black, transparent)',
                         }}
                     />
                     <div className="ea-float-slow absolute top-[8%] right-[8%] h-72 w-72 rounded-full bg-blue-400/20 blur-[100px] dark:bg-blue-600/20" />
@@ -310,11 +269,7 @@ export default function Welcome() {
                 </div>
 
                 {/* -------------------------------------------------- Nav */}
-                <header
-                    className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-                        scrolled ? 'py-3' : 'py-5'
-                    }`}
-                >
+                <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
                     <div className="mx-auto max-w-7xl px-6">
                         <div
                             className={`flex items-center justify-between rounded-2xl border px-4 py-2.5 backdrop-blur-xl transition-all duration-300 ${
@@ -330,10 +285,7 @@ export default function Welcome() {
                                     className="h-9 w-auto drop-shadow-[0_0_10px_rgba(37,99,235,0.15)] dark:drop-shadow-[0_0_12px_rgba(56,132,255,0.35)]"
                                 />
                                 <span className="font-display text-lg leading-none font-bold tracking-tight text-slate-900 dark:text-white">
-                                    Edutech
-                                    <span className="text-blue-600 dark:text-sky-400">
-                                        Area
-                                    </span>
+                                    Edutech<span className="text-blue-600 dark:text-sky-400">Area</span>
                                 </span>
                             </a>
 
@@ -347,18 +299,26 @@ export default function Welcome() {
                                         {l.label}
                                     </a>
                                 ))}
+                                <Link
+                                    href="/blog"
+                                    className="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300/90 dark:hover:text-white"
+                                >
+                                    Blog
+                                </Link>
                             </nav>
 
                             <div className="hidden items-center gap-3 lg:flex">
-                                <a
-                                    href="mailto:hello@edutecharea.com"
-                                    className="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300/90 dark:hover:text-white"
-                                >
-                                    hello@edutecharea.com
-                                </a>
+                                {contactEmail ? (
+                                    <a
+                                        href={`mailto:${contactEmail}`}
+                                        className="text-sm text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300/90 dark:hover:text-white"
+                                    >
+                                        {contactEmail}
+                                    </a>
+                                ) : null}
                                 <ThemeToggle />
                                 <a
-                                    href={WHATSAPP_URL}
+                                    href={whatsappUrl}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_20px_-4px_rgba(37,99,235,0.6)] transition-transform hover:scale-[1.03]"
@@ -375,11 +335,7 @@ export default function Welcome() {
                                     className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-700 dark:border-white/10 dark:text-white"
                                     aria-label="Buka menu"
                                 >
-                                    {menuOpen ? (
-                                        <X className="h-[18px] w-[18px]" />
-                                    ) : (
-                                        <Menu className="h-[18px] w-[18px]" />
-                                    )}
+                                    {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
                                 </button>
                             </div>
                         </div>
@@ -397,15 +353,21 @@ export default function Welcome() {
                                             {l.label}
                                         </a>
                                     ))}
+                                    <Link
+                                        href="/blog"
+                                        onClick={() => setMenuOpen(false)}
+                                        className="rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5"
+                                    >
+                                        Blog
+                                    </Link>
                                 </nav>
                                 <a
-                                    href={WHATSAPP_URL}
+                                    href={whatsappUrl}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 px-4 py-2.5 text-sm font-semibold text-white"
                                 >
-                                    Diskusi Kebutuhan{' '}
-                                    <ArrowUpRight className="h-4 w-4" />
+                                    Diskusi Kebutuhan <ArrowUpRight className="h-4 w-4" />
                                 </a>
                             </div>
                         )}
@@ -414,7 +376,6 @@ export default function Welcome() {
 
                 {/* -------------------------------------------------- Hero */}
                 <section className="relative overflow-hidden px-6 pt-40 pb-24 lg:pt-48 lg:pb-32">
-                    {/* Interactive fluid background — sits behind all hero content */}
                     <div className="pointer-events-none absolute inset-0 -z-10 opacity-40 dark:opacity-60">
                         <LiquidEther
                             colors={['#2563EB', '#38BDF8', '#93C5FD']}
@@ -432,17 +393,11 @@ export default function Welcome() {
                     <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
                         <div>
                             <ScrollReveal>
-                                <SectionEyebrow>
-                                    Mitra Transformasi Digital Pendidikan
-                                </SectionEyebrow>
+                                <SectionEyebrow>Mitra Transformasi Digital Pendidikan</SectionEyebrow>
                             </ScrollReveal>
 
                             <h1 className="font-display text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-[3.4rem]">
-                                <BlurText
-                                    text="Investasi Sistem."
-                                    as="span"
-                                    className="block"
-                                />
+                                <BlurText text="Investasi Sistem." as="span" className="block" />
                                 <BlurText
                                     text="Kerja Sama Jangka Panjang."
                                     delay={280}
@@ -454,22 +409,17 @@ export default function Welcome() {
                             <ScrollReveal delay={150}>
                                 <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 lg:text-lg dark:text-slate-300/90">
                                     EdutechArea hadir sebagai{' '}
-                                    <span className="font-medium text-slate-900 dark:text-white">
-                                        mitra strategis
-                                    </span>
-                                    , bukan sekadar penyedia jasa. Kami membantu
-                                    institusi pendidikan membangun ekosistem
-                                    digital yang modern, terintegrasi, aman, dan
-                                    berkelanjutan — untuk mendukung pertumbuhan
-                                    institusi Anda selama bertahun-tahun ke
-                                    depan.
+                                    <span className="font-medium text-slate-900 dark:text-white">mitra strategis</span>, bukan
+                                    sekadar penyedia jasa. Kami membantu institusi pendidikan membangun ekosistem digital yang
+                                    modern, terintegrasi, aman, dan berkelanjutan — untuk mendukung pertumbuhan institusi Anda
+                                    selama bertahun-tahun ke depan.
                                 </p>
                             </ScrollReveal>
 
                             <ScrollReveal delay={250}>
                                 <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
                                     <ShinyButton
-                                        href={WHATSAPP_URL}
+                                        href={whatsappUrl}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="gap-2 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_-6px_rgba(37,99,235,0.7)] transition-transform hover:scale-[1.02]"
@@ -489,15 +439,8 @@ export default function Welcome() {
 
                             <ScrollReveal delay={350}>
                                 <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-slate-200 pt-7 dark:border-white/10">
-                                    {[
-                                        'Sistem Terintegrasi',
-                                        'Aman & Andal',
-                                        'Pendampingan Berkelanjutan',
-                                    ].map((t) => (
-                                        <div
-                                            key={t}
-                                            className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400"
-                                        >
+                                    {['Sistem Terintegrasi', 'Aman & Andal', 'Pendampingan Berkelanjutan'].map((t) => (
+                                        <div key={t} className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
                                             <span className="h-1.5 w-1.5 rounded-full bg-blue-500 dark:bg-sky-400" />
                                             {t}
                                         </div>
@@ -515,7 +458,6 @@ export default function Welcome() {
                             <SpotlightCard className="p-3 shadow-[0_30px_80px_-25px_rgba(15,23,42,0.18)] sm:p-4 dark:shadow-[0_30px_80px_-25px_rgba(0,0,0,0.7)]">
                                 <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-500/5 via-transparent to-sky-400/5" />
 
-                                {/* window chrome */}
                                 <div className="mb-3 flex items-center gap-1.5 px-1.5 pt-1">
                                     <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
                                     <span className="h-2.5 w-2.5 rounded-full bg-amber-300/70" />
@@ -526,7 +468,6 @@ export default function Welcome() {
                                 </div>
 
                                 <div className="grid grid-cols-3 gap-3 rounded-xl border border-slate-200/70 bg-white/60 p-4 dark:border-white/10 dark:bg-[#081226]/60">
-                                    {/* sidebar */}
                                     <div className="col-span-1 space-y-2">
                                         <div className="mb-3 flex items-center gap-2">
                                             <div className="ea-pulse relative h-7 w-7 rounded-lg bg-gradient-to-br from-blue-500 to-sky-400" />
@@ -536,59 +477,39 @@ export default function Welcome() {
                                             <div
                                                 key={i}
                                                 className={`h-2.5 rounded-full ${
-                                                    i === 0
-                                                        ? 'bg-blue-500/70 dark:bg-sky-400/70'
-                                                        : 'bg-slate-200 dark:bg-white/[0.07]'
+                                                    i === 0 ? 'bg-blue-500/70 dark:bg-sky-400/70' : 'bg-slate-200 dark:bg-white/[0.07]'
                                                 }`}
                                                 style={{ width: `${w}%` }}
                                             />
                                         ))}
                                     </div>
 
-                                    {/* main widgets */}
                                     <div className="col-span-2 space-y-3">
                                         <div className="grid grid-cols-2 gap-3">
                                             <div className="rounded-lg border border-slate-200/70 bg-white/70 p-3 dark:border-white/10 dark:bg-white/[0.04]">
                                                 <div className="mb-2 h-2 w-16 rounded-full bg-slate-200 dark:bg-white/15" />
                                                 <div className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                                                    <CountUp
-                                                        target={98.6}
-                                                        suffix="%"
-                                                        decimals={1}
-                                                    />
+                                                    <CountUp target={98.6} suffix="%" decimals={1} />
                                                 </div>
-                                                <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                                                    Uptime Sistem
-                                                </div>
+                                                <div className="text-[10px] text-slate-500 dark:text-slate-400">Uptime Sistem</div>
                                             </div>
                                             <div className="rounded-lg border border-slate-200/70 bg-white/70 p-3 dark:border-white/10 dark:bg-white/[0.04]">
                                                 <div className="mb-2 h-2 w-14 rounded-full bg-slate-200 dark:bg-white/15" />
                                                 <div className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                                                    +
-                                                    <CountUp
-                                                        target={42}
-                                                        suffix="%"
-                                                    />
+                                                    +<CountUp target={42} suffix="%" />
                                                 </div>
-                                                <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                                                    Efisiensi Proses
-                                                </div>
+                                                <div className="text-[10px] text-slate-500 dark:text-slate-400">Efisiensi Proses</div>
                                             </div>
                                         </div>
 
                                         <div className="rounded-lg border border-slate-200/70 bg-white/70 p-3 dark:border-white/10 dark:bg-white/[0.04]">
                                             <div className="mb-3 h-2 w-24 rounded-full bg-slate-200 dark:bg-white/15" />
                                             <div className="flex h-20 items-end gap-2">
-                                                {[
-                                                    45, 70, 55, 90, 65, 80, 60,
-                                                ].map((h, i) => (
+                                                {[45, 70, 55, 90, 65, 80, 60].map((h, i) => (
                                                     <div
                                                         key={i}
                                                         className="ea-bar flex-1 rounded-sm bg-gradient-to-t from-blue-600 to-sky-400"
-                                                        style={{
-                                                            height: `${h}%`,
-                                                            animationDelay: `${i * 90}ms`,
-                                                        }}
+                                                        style={{ height: `${h}%`, animationDelay: `${i * 90}ms` }}
                                                     />
                                                 ))}
                                             </div>
@@ -597,10 +518,7 @@ export default function Welcome() {
                                         <div className="flex items-center gap-3 rounded-lg border border-slate-200/70 bg-white/70 p-3 dark:border-white/10 dark:bg-white/[0.04]">
                                             <div
                                                 className="h-12 w-12 shrink-0 rounded-full"
-                                                style={{
-                                                    background:
-                                                        'conic-gradient(#38bdf8 0% 65%, #1d4ed8 65% 100%)',
-                                                }}
+                                                style={{ background: 'conic-gradient(#38bdf8 0% 65%, #1d4ed8 65% 100%)' }}
                                             />
                                             <div className="flex-1 space-y-1.5">
                                                 <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-white/10" />
@@ -617,22 +535,15 @@ export default function Welcome() {
                                     <ShieldCheck className="h-5 w-5 text-white" />
                                 </div>
                                 <div>
-                                    <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                                        Data Terenkripsi
-                                    </div>
-                                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                                        Keamanan tingkat institusi
-                                    </div>
+                                    <div className="text-sm font-semibold text-slate-900 dark:text-white">Data Terenkripsi</div>
+                                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Keamanan tingkat institusi</div>
                                 </div>
                             </SpotlightCard>
 
                             <SpotlightCard className="ea-float absolute -top-6 left-40 flex w-44 items-center gap-2.5 p-3 [animation-delay:1.2s] sm:right-6">
                                 <Handshake className="h-5 w-5 text-blue-600 dark:text-sky-300" />
                                 <div className="text-[11px] leading-tight text-slate-600 dark:text-slate-300">
-                                    Mitra strategis,{' '}
-                                    <span className="text-slate-900 dark:text-white">
-                                        bukan sekedar vendor
-                                    </span>
+                                    Mitra strategis, <span className="text-slate-900 dark:text-white">bukan sekedar vendor</span>
                                 </div>
                             </SpotlightCard>
                         </ScrollReveal>
@@ -640,37 +551,29 @@ export default function Welcome() {
                 </section>
 
                 {/* -------------------------------------------------- Mengapa */}
-                <section
-                    id="keunggulan"
-                    className="relative px-6 py-24 lg:py-28"
-                >
+                <section id="keunggulan" className="relative px-6 py-24 lg:py-28">
                     <div className="mx-auto max-w-7xl">
                         <ScrollReveal className="mx-auto max-w-2xl text-center">
-                            <SectionEyebrow>
-                                Mengapa Memilih EdutechArea
-                            </SectionEyebrow>
+                            <SectionEyebrow>Mengapa Memilih EdutechArea</SectionEyebrow>
                             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
                                 Fondasi digital yang dibangun untuk bertahan
                             </h2>
                             <p className="mt-4 text-slate-500 dark:text-slate-400">
-                                Empat prinsip yang mendasari setiap sistem yang
-                                kami kembangkan untuk institusi pendidikan.
+                                Prinsip yang mendasari setiap sistem yang kami kembangkan untuk institusi pendidikan.
                             </p>
                         </ScrollReveal>
 
                         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                            {whyUs.map((item, i) => (
-                                <ScrollReveal key={item.title} delay={i * 90}>
+                            {features.map((item, i) => (
+                                <ScrollReveal key={item.id} delay={i * 90}>
                                     <SpotlightCard className="h-full p-6">
                                         <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600/15 to-sky-400/10 ring-1 ring-blue-100 dark:from-blue-600/20 dark:to-sky-400/10 dark:ring-white/10">
-                                            <item.icon className="h-5 w-5 text-blue-600 dark:text-sky-300" />
+                                            <DynamicIcon name={item.icon} className="h-5 w-5 text-blue-600 dark:text-sky-300" />
                                         </div>
                                         <h3 className="font-display mb-2 text-base font-semibold text-slate-900 dark:text-white">
                                             {item.title}
                                         </h3>
-                                        <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                                            {item.desc}
-                                        </p>
+                                        <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">{item.description}</p>
                                     </SpotlightCard>
                                 </ScrollReveal>
                             ))}
@@ -697,31 +600,26 @@ export default function Welcome() {
                                         Anda.
                                     </h2>
                                     <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-300/90">
-                                        Kami percaya bahwa keberhasilan sebuah
-                                        sistem tidak ditentukan saat sistem
-                                        selesai dibuat, tetapi ketika sistem
-                                        tersebut terus berkembang mengikuti
-                                        kebutuhan institusi. Karena itu, kami
-                                        membangun hubungan yang berorientasi
-                                        pada tujuan jangka panjang.
+                                        Kami percaya bahwa keberhasilan sebuah sistem tidak ditentukan saat sistem selesai
+                                        dibuat, tetapi ketika sistem tersebut terus berkembang mengikuti kebutuhan
+                                        institusi. Karena itu, kami membangun hubungan yang berorientasi pada tujuan
+                                        jangka panjang.
                                     </p>
                                 </div>
 
                                 <div className="grid gap-3.5 sm:grid-cols-1">
                                     {focusAreas.map((f) => (
                                         <div
-                                            key={f.title}
+                                            key={f.id}
                                             className="flex items-start gap-4 rounded-xl border border-slate-200/70 bg-white/70 p-4 dark:border-white/10 dark:bg-white/[0.03]"
                                         >
                                             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-white/[0.06]">
-                                                <f.icon className="h-[18px] w-[18px] text-blue-600 dark:text-sky-300" />
+                                                <DynamicIcon name={f.icon} className="h-[18px] w-[18px] text-blue-600 dark:text-sky-300" />
                                             </div>
                                             <div>
-                                                <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                                                    {f.title}
-                                                </div>
+                                                <div className="text-sm font-semibold text-slate-900 dark:text-white">{f.title}</div>
                                                 <div className="mt-0.5 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
-                                                    {f.desc}
+                                                    {f.description}
                                                 </div>
                                             </div>
                                         </div>
@@ -738,28 +636,21 @@ export default function Welcome() {
                         <ScrollReveal className="mx-auto max-w-2xl text-center">
                             <SectionEyebrow>Layanan Utama</SectionEyebrow>
                             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                                Satu ekosistem, seluruh kebutuhan digital
-                                institusi
+                                Satu ekosistem, seluruh kebutuhan digital institusi
                             </h2>
                             <p className="mt-4 text-slate-500 dark:text-slate-400">
                                 Dari sistem akademik hingga kecerdasan buatan —{' '}
-                                <CountUp
-                                    target={14}
-                                    className="font-semibold text-blue-600 dark:text-sky-400"
-                                />
+                                <CountUp target={services.length} className="font-semibold text-blue-600 dark:text-sky-400" />
                                 + layanan yang dirancang agar saling terhubung.
                             </p>
                         </ScrollReveal>
 
                         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                             {services.map((s, i) => (
-                                <ScrollReveal
-                                    key={s.title}
-                                    delay={(i % 6) * 60}
-                                >
+                                <ScrollReveal key={s.id} delay={(i % 6) * 60}>
                                     <SpotlightCard className="group flex h-full items-center gap-4 p-5">
                                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600/15 to-sky-400/10 ring-1 ring-blue-100 transition-colors group-hover:from-blue-600/25 group-hover:to-sky-400/20 dark:from-blue-600/20 dark:to-sky-400/10 dark:ring-white/10">
-                                            <s.icon className="h-5 w-5 text-blue-600 dark:text-sky-300" />
+                                            <DynamicIcon name={s.icon} className="h-5 w-5 text-blue-600 dark:text-sky-300" />
                                         </div>
                                         <div className="text-sm leading-snug font-medium text-slate-700 dark:text-slate-200">
                                             {s.title}
@@ -771,6 +662,185 @@ export default function Welcome() {
                     </div>
                 </section>
 
+                {/* -------------------------------------------------- Proyek */}
+                {projects.length > 0 ? (
+                    <section id="proyek" className="relative px-6 py-24 lg:py-28">
+                        <div className="mx-auto max-w-7xl">
+                            <ScrollReveal className="mx-auto max-w-2xl text-center">
+                                <SectionEyebrow>Showcase Proyek</SectionEyebrow>
+                                <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                                    Sebagian proyek yang telah kami kerjakan
+                                </h2>
+                                <p className="mt-4 text-slate-500 dark:text-slate-400">
+                                    Implementasi nyata di berbagai institusi pendidikan.
+                                </p>
+                            </ScrollReveal>
+
+                            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                                {projects.map((p, i) => (
+                                    <ScrollReveal key={p.id} delay={i * 80}>
+                                        <SpotlightCard className="flex h-full flex-col overflow-hidden p-0">
+                                            <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-blue-600/10 to-sky-400/5">
+                                                {p.image_path ? (
+                                                    <img
+                                                        src={storageUrl(p.image_path)!}
+                                                        alt={p.title}
+                                                        className="h-full w-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full w-full items-center justify-center">
+                                                        <span className="font-display text-3xl font-bold text-blue-600/20 dark:text-sky-400/15">
+                                                            EA
+                                                        </span>
+                                                    </div>
+                                                )}
+                                                {p.is_featured ? (
+                                                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-blue-700 shadow-sm backdrop-blur-md dark:bg-black/60 dark:text-sky-300">
+                                                        <Star className="h-3 w-3 fill-current" />
+                                                        Unggulan
+                                                    </span>
+                                                ) : null}
+                                            </div>
+                                            <div className="flex flex-1 flex-col p-5">
+                                                {p.category ? (
+                                                    <span className="font-display text-[11px] font-semibold tracking-[0.15em] text-blue-600 uppercase dark:text-sky-400">
+                                                        {p.category}
+                                                    </span>
+                                                ) : null}
+                                                <h3 className="mt-1.5 font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+                                                {p.description ? (
+                                                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                                                        {p.description}
+                                                    </p>
+                                                ) : null}
+                                                {p.url ? (
+                                                    <a
+                                                        href={p.url}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-sky-400"
+                                                    >
+                                                        Lihat Detail
+                                                        <ArrowRight className="h-3.5 w-3.5" />
+                                                    </a>
+                                                ) : null}
+                                            </div>
+                                        </SpotlightCard>
+                                    </ScrollReveal>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                ) : null}
+
+                {/* -------------------------------------------------- Testimoni */}
+                {testimonials.length > 0 ? (
+                    <section id="testimoni" className="relative px-6 py-24 lg:py-28">
+                        <div className="mx-auto max-w-7xl">
+                            <ScrollReveal className="mx-auto max-w-2xl text-center">
+                                <SectionEyebrow>Testimoni</SectionEyebrow>
+                                <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                                    Dipercaya oleh institusi pendidikan
+                                </h2>
+                            </ScrollReveal>
+
+                            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                {testimonials.map((t, i) => (
+                                    <ScrollReveal key={t.id} delay={i * 90}>
+                                        <SpotlightCard className="flex h-full flex-col p-6">
+                                            <Quote className="mb-3 h-6 w-6 text-blue-200 dark:text-white/10" />
+                                            {t.rating ? (
+                                                <div className="mb-3 flex gap-0.5">
+                                                    {Array.from({ length: 5 }).map((_, idx) => (
+                                                        <Star
+                                                            key={idx}
+                                                            className={`h-3.5 w-3.5 ${
+                                                                idx < t.rating!
+                                                                    ? 'fill-amber-400 text-amber-400'
+                                                                    : 'text-slate-200 dark:text-white/10'
+                                                            }`}
+                                                        />
+                                                    ))}
+                                                </div>
+                                            ) : null}
+                                            <p className="flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                                &ldquo;{t.quote}&rdquo;
+                                            </p>
+                                            <div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5 dark:border-white/10">
+                                                <div className="bg-muted flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                                                    {t.avatar_path ? (
+                                                        <img
+                                                            src={storageUrl(t.avatar_path)!}
+                                                            alt={t.name}
+                                                            className="h-full w-full object-cover"
+                                                        />
+                                                    ) : (
+                                                        <span className="font-display text-sm font-semibold text-blue-600 dark:text-sky-400">
+                                                            {t.name.charAt(0)}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div>
+                                                    <div className="text-sm font-semibold text-slate-900 dark:text-white">{t.name}</div>
+                                                    {t.role ? (
+                                                        <div className="text-xs text-slate-500 dark:text-slate-400">{t.role}</div>
+                                                    ) : null}
+                                                </div>
+                                            </div>
+                                        </SpotlightCard>
+                                    </ScrollReveal>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                ) : null}
+
+                {/* -------------------------------------------------- Mitra */}
+                {partners.length > 0 ? (
+                    <section id="mitra" className="relative px-6 py-16">
+                        <div className="mx-auto max-w-7xl">
+                            <ScrollReveal className="mb-10 text-center">
+                                <p className="text-sm text-slate-500 dark:text-slate-400">
+                                    Dipercaya oleh institusi pendidikan di berbagai daerah
+                                </p>
+                            </ScrollReveal>
+                            <ScrollReveal>
+                                <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+                                    {partners.map((p) => {
+                                        const content = p.logo_path ? (
+                                            <img
+                                                src={storageUrl(p.logo_path)!}
+                                                alt={p.name}
+                                                className="h-8 w-auto object-contain sm:h-10"
+                                            />
+                                        ) : (
+                                            <span className="font-display font-semibold text-slate-400 dark:text-slate-500">
+                                                {p.name}
+                                            </span>
+                                        );
+
+                                        return p.website_url ? (
+                                            <a
+                                                key={p.id}
+                                                href={p.website_url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0"
+                                            >
+                                                {content}
+                                            </a>
+                                        ) : (
+                                            <div key={p.id} className="opacity-70 grayscale transition-all hover:opacity-100 hover:grayscale-0">
+                                                {content}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </ScrollReveal>
+                        </div>
+                    </section>
+                ) : null}
+
                 {/* -------------------------------------------------- Filosofi */}
                 <section id="filosofi" className="relative px-6 py-6">
                     <div className="mx-auto max-w-4xl">
@@ -779,26 +849,85 @@ export default function Welcome() {
                                 <div className="pointer-events-none absolute top-6 left-8 opacity-30">
                                     <PixelTrail />
                                 </div>
-                                <SectionEyebrow>
-                                    Filosofi EdutechArea
-                                </SectionEyebrow>
-                                <p className="font-display mx-auto max-w-2xl text-xl leading-relaxed font-medium tracking-tight text-slate-900 sm:text-2xl dark:text-white">
-                                    "Teknologi terbaik bukanlah teknologi yang
-                                    paling rumit, melainkan teknologi yang mampu
-                                    mempermudah pekerjaan, meningkatkan kualitas
-                                    layanan, dan memberikan dampak nyata bagi
-                                    dunia pendidikan."
-                                </p>
-                                <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                                    EdutechArea berkomitmen menjadi mitra yang
-                                    membantu institusi membangun fondasi digital
-                                    yang kuat, berkelanjutan, dan siap
-                                    menghadapi tantangan masa depan.
-                                </p>
+                                <SectionEyebrow>Filosofi EdutechArea</SectionEyebrow>
+                                {settings.philosophy_quote ? (
+                                    <p className="font-display mx-auto max-w-2xl text-xl leading-relaxed font-medium tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+                                        &ldquo;{settings.philosophy_quote}&rdquo;
+                                    </p>
+                                ) : null}
+                                {settings.philosophy_description ? (
+                                    <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                                        {settings.philosophy_description}
+                                    </p>
+                                ) : null}
                             </SpotlightCard>
                         </ScrollReveal>
                     </div>
                 </section>
+
+                {/* -------------------------------------------------- Blog teaser */}
+                {latestPosts.length > 0 ? (
+                    <section className="relative px-6 py-24 lg:py-28">
+                        <div className="mx-auto max-w-7xl">
+                            <ScrollReveal className="mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                                <div>
+                                    <SectionEyebrow>Artikel Terbaru</SectionEyebrow>
+                                    <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                                        Wawasan Transformasi Digital Pendidikan
+                                    </h2>
+                                </div>
+                                <Link
+                                    href="/blog"
+                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-sky-400"
+                                >
+                                    Lihat Semua Artikel
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                </Link>
+                            </ScrollReveal>
+
+                            <div className="grid gap-6 sm:grid-cols-3">
+                                {latestPosts.map((post, i) => (
+                                    <ScrollReveal key={post.id} delay={i * 90}>
+                                        <Link
+                                            href={`/blog/${post.slug}`}
+                                            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/70 backdrop-blur-xl transition-colors hover:border-blue-300/70 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/20"
+                                        >
+                                            <div className="bg-muted aspect-video w-full overflow-hidden">
+                                                {post.cover_image_path ? (
+                                                    <img
+                                                        src={storageUrl(post.cover_image_path)!}
+                                                        alt={post.title}
+                                                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600/10 to-sky-400/5">
+                                                        <span className="font-display text-2xl font-bold text-blue-600/30 dark:text-sky-400/20">
+                                                            EA
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <div className="flex flex-1 flex-col p-5">
+                                                <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                                    <CalendarDays className="h-3.5 w-3.5" />
+                                                    {formatDate(post.published_at)}
+                                                </div>
+                                                <h3 className="font-display mt-2 text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+                                                    {post.title}
+                                                </h3>
+                                                {post.excerpt ? (
+                                                    <p className="mt-2 line-clamp-2 flex-1 text-sm text-slate-500 dark:text-slate-400">
+                                                        {post.excerpt}
+                                                    </p>
+                                                ) : null}
+                                            </div>
+                                        </Link>
+                                    </ScrollReveal>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                ) : null}
 
                 {/* -------------------------------------------------- CTA / Kontak */}
                 <section id="kontak" className="relative px-6 py-24 lg:py-28">
@@ -821,15 +950,13 @@ export default function Welcome() {
                                     Raih Dampak Jangka Panjang.
                                 </h2>
                                 <p className="mt-4 text-blue-50/90">
-                                    Mari berdiskusi mengenai kebutuhan institusi
-                                    Anda dan wujudkan transformasi digital yang
-                                    memberikan manfaat nyata bagi civitas
-                                    akademika.
+                                    Mari berdiskusi mengenai kebutuhan institusi Anda dan wujudkan transformasi digital yang
+                                    memberikan manfaat nyata bagi civitas akademika.
                                 </p>
 
                                 <div className="mt-9 flex flex-col justify-center gap-3.5 sm:flex-row">
                                     <ShinyButton
-                                        href={WHATSAPP_URL}
+                                        href={whatsappUrl}
                                         target="_blank"
                                         rel="noreferrer"
                                         className="gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-blue-700 shadow-lg transition-transform hover:scale-[1.02]"
@@ -837,39 +964,38 @@ export default function Welcome() {
                                         <MessageCircle className="h-4 w-4" />
                                         Chat via WhatsApp
                                     </ShinyButton>
-                                    <a
-                                        href="mailto:hello@edutecharea.com"
-                                        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
-                                    >
-                                        <Mail className="h-4 w-4" />
-                                        hello@edutecharea.com
-                                    </a>
+                                    {contactEmail ? (
+                                        <a
+                                            href={`mailto:${contactEmail}`}
+                                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                                        >
+                                            <Mail className="h-4 w-4" />
+                                            {contactEmail}
+                                        </a>
+                                    ) : null}
                                 </div>
 
                                 <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-white/20 pt-7 text-sm text-blue-50/90">
-                                    <a
-                                        href="https://edutecharea.com"
-                                        className="flex items-center gap-2 hover:text-white"
-                                    >
-                                        <Globe className="h-4 w-4" />{' '}
-                                        edutecharea.com
-                                    </a>
-                                    <a
-                                        href={WHATSAPP_URL}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="flex items-center gap-2 hover:text-white"
-                                    >
-                                        <MessageCircle className="h-4 w-4" /> 08
-                                        999 711 600
-                                    </a>
-                                    <a
-                                        href="mailto:hello@edutecharea.com"
-                                        className="flex items-center gap-2 hover:text-white"
-                                    >
-                                        <Mail className="h-4 w-4" />{' '}
-                                        hello@edutecharea.com
-                                    </a>
+                                    {websiteDomain ? (
+                                        <a href={`https://${websiteDomain}`} className="flex items-center gap-2 hover:text-white">
+                                            <Globe className="h-4 w-4" /> {websiteDomain}
+                                        </a>
+                                    ) : null}
+                                    {whatsappDisplay ? (
+                                        <a
+                                            href={whatsappUrl}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="flex items-center gap-2 hover:text-white"
+                                        >
+                                            <MessageCircle className="h-4 w-4" /> {whatsappDisplay}
+                                        </a>
+                                    ) : null}
+                                    {contactEmail ? (
+                                        <a href={`mailto:${contactEmail}`} className="flex items-center gap-2 hover:text-white">
+                                            <Mail className="h-4 w-4" /> {contactEmail}
+                                        </a>
+                                    ) : null}
                                 </div>
                             </div>
                         </ScrollReveal>
@@ -880,16 +1006,11 @@ export default function Welcome() {
                 <footer className="relative border-t border-slate-200 px-6 py-10 dark:border-white/10">
                     <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
                         <div className="rounded-2xl bg-white p-2.5 shadow-sm ring-1 ring-slate-200 dark:shadow-none dark:ring-white/10">
-                            <img
-                                src="/images/logo.png"
-                                alt="EdutechArea — edutecharea.com"
-                                className="h-16 w-auto"
-                            />
+                            <img src="/images/logo.png" alt="EdutechArea — edutecharea.com" className="h-16 w-auto" />
                         </div>
                         <p className="text-center text-xs text-slate-500 sm:text-right dark:text-slate-500">
                             © {new Date().getFullYear()} EdutechArea.
-                            <br className="sm:hidden" /> Investasi cerdas untuk
-                            masa depan pendidikan.
+                            <br className="sm:hidden" /> Investasi cerdas untuk masa depan pendidikan.
                         </p>
                     </div>
                 </footer>
