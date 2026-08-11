@@ -7,9 +7,10 @@ import testimonials from './testimonials'
 import partners from './partners'
 import projects from './projects'
 import blog from './blog'
+import users from './users'
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -24,7 +25,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
 index.url = (options?: RouteQueryOptions) => {
@@ -33,7 +34,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -42,7 +43,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -52,7 +53,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
     const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -62,7 +63,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
         indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -71,7 +72,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\Admin\DashboardController::index
- * @see app/Http/Controllers/Admin/DashboardController.php:18
+ * @see app/Http/Controllers/Admin/DashboardController.php:19
  * @route '/admin'
  */
         indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -95,6 +96,7 @@ testimonials: Object.assign(testimonials, testimonials),
 partners: Object.assign(partners, partners),
 projects: Object.assign(projects, projects),
 blog: Object.assign(blog, blog),
+users: Object.assign(users, users),
 }
 
 export default admin

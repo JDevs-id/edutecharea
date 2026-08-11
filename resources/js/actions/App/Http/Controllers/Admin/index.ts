@@ -7,6 +7,7 @@ import TestimonialController from './TestimonialController'
 import PartnerController from './PartnerController'
 import ProjectController from './ProjectController'
 import BlogPostController from './BlogPostController'
+import UserController from './UserController'
 const Admin = {
     DashboardController: Object.assign(DashboardController, DashboardController),
 SiteSettingController: Object.assign(SiteSettingController, SiteSettingController),
@@ -17,6 +18,7 @@ TestimonialController: Object.assign(TestimonialController, TestimonialControlle
 PartnerController: Object.assign(PartnerController, PartnerController),
 ProjectController: Object.assign(ProjectController, ProjectController),
 BlogPostController: Object.assign(BlogPostController, BlogPostController),
+UserController: Object.assign(UserController, UserController),
 }
 
 export default Admin
