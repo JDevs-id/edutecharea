@@ -1,31 +1,61 @@
+# Laravel
 /.phpunit.cache
-/bootstrap/ssr
-/node_modules
-/public/build
-/public/fonts-manifest.dev.json
-/public/hot
-/public/storage
+/.env
+/.env.*
+!.env.example
+/.phpunit.result.cache
+
+# Laravel storage
 /storage/*.key
-/storage/pail
-/resources/js/actions
-/resources/js/routes
-/resources/js/wayfinder
-/vendor
-/database
-/config
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/testing/
+/storage/framework/views/
+/storage/logs/
+
+# Laravel bootstrap cache
+/bootstrap/cache/*.php
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Frontend build
+/public/build/
+/public/hot
+
+# IDE / Editor
+/.idea/
+/.vscode/
+*.swp
+*.swo
 .DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
+Thumbs.db
+
+# OS
+Desktop.ini
+
+# Logs
+*.log
+
+# Testing / coverage
 .phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
-/.fleet
-/.idea
-/.nova
-/.vscode
-/.zed
+/coverage/
+
+# Local development
+/.fleet/
+/.phpactor.json
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# SQLite database
+/database/*.sqlite
+/database/*.sqlite3
+/database/*.db
+
+# Temporary files
+*.tmp
+*.temp
