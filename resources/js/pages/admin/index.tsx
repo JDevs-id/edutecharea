@@ -7,7 +7,6 @@ import {
     Settings as SettingsIcon,
     Star,
     Target,
-    Users,
     Workflow,
 } from 'lucide-react';
 
@@ -24,7 +23,6 @@ interface Counts {
     projects: number;
     blogPublished: number;
     blogDraft: number;
-    users: number;
 }
 
 export default function AdminIndex({ counts }: { counts: Counts }) {
@@ -84,13 +82,6 @@ export default function AdminIndex({ counts }: { counts: Counts }) {
             href: '/admin/settings',
             icon: SettingsIcon,
             meta: null,
-        },
-        {
-            title: 'Kelola Pengguna',
-            description: 'Akun internal yang dapat login ke panel ini.',
-            href: '/admin/users',
-            icon: Users,
-            meta: `${counts.users} akun`,
         },
     ];
 
