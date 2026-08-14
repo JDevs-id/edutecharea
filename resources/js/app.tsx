@@ -16,6 +16,8 @@ createInertiaApp({
                 return null;
             case name.startsWith('blog/'):
                 return null;
+            case name.startsWith('research/'):
+                return null;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):
