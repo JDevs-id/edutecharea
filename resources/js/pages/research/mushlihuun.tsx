@@ -93,7 +93,7 @@ export default function MushlihuunResearch({
                 <meta property="og:type" content="article" />
                 <link
                     rel="canonical"
-                    href="https://me.edutecharea.com/research/mushlihuun"
+                    href="https://edutecharea.com/research/mushlihuun"
                 />
             </Head>
 
@@ -464,7 +464,7 @@ export default function MushlihuunResearch({
                                         Permanent research link
                                     </p>
                                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                                        me.edutecharea.com/research/mushlihuun
+                                        edutecharea.com/research/mushlihuun
                                     </p>
                                 </div>
                                 <a
